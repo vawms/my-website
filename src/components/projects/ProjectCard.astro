@@ -1,0 +1,70 @@
+---
+interface Props {
+  title: string
+  description: string
+  media: string
+  mediaType: 'mp4' | 'gif'
+  url?: string
+  repo?: string
+  status: 'active' | 'wip' | 'archived'
+}
+
+const { title, description, media, mediaType, url, repo, status } = Astro.props
+
+// url takes priority; repo is the fallback (schema guarantees at least one exists)
+const href = url ?? repo!
+
+const statusConfig = {
+  active: { label: 'Active', classes: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  wip: { label: 'WIP', classes: 'bg-amber-50 text-amber-700 border-amber-200' },
+  archived: { label: 'Archived', classes: 'bg-zinc-100 text-zinc-500 border-zinc-200' },
+} as const
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group flex flex-col gap-3 rounded-xl border border-border bg-white p-4 hover:border-zinc-300 hover:shadow-sm transition-all duration-200"
+>
+  <!-- Title + status badge -->
+  <div class="flex items-start justify-between gap-2">
+    <h3 class="font-medium text-zinc-900 text-sm leading-snug group-hover:text-accent transition-colors">
+      {title}
+    </h3>
+    <span
+      class:list={[
+        'shrink-0 text-xs px-2 py-0.5 rounded-full border font-medium',
+        statusConfig[status].classes,
+      ]}
+    >
+      {statusConfig[status].label}
+    </span>
+  </div>
+
+  <!-- Media preview -->
+  <div class="aspect-video w-full overflow-hidden rounded-lg bg-surface">
+    {
+      mediaType === 'mp4' ? (
+        <video
+          src={media}
+          autoplay
+          loop
+          muted
+          playsinline
+          class="w-full h-full object-cover"
+        />
+      ) : (
+        <img
+          src={media}
+          alt={title}
+          loading="lazy"
+          class="w-full h-full object-cover"
+        />
+      )
+    }
+  </div>
+
+  <!-- Description -->
+  <p class="text-xs text-muted leading-relaxed line-clamp-2">{description}</p>
+</a>

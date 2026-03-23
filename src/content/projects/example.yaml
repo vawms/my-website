@@ -1,0 +1,21 @@
+# Example project entry — replace or delete this file.
+# Add one .yaml file per project in this directory.
+#
+# Fields:
+#   title       — displayed at the top of the card
+#   description — 1-2 sentence summary shown below the media
+#   media       — path to a gif or mp4 under /public (e.g. /projects/my-project/preview.mp4)
+#   mediaType   — "mp4" or "gif"
+#   url         — live site URL (optional if repo is provided)
+#   repo        — GitHub repo URL (optional if url is provided; used as fallback link)
+#   status      — "active" | "wip" | "archived"
+#   order       — lower numbers appear first in the grid
+
+title: "Proyecto Ejemplo"
+description: "Decripción breve del proyecto."
+media: "/projects/example/preview.gif"
+mediaType: "gif"
+url: "https://example.com"
+repo: "https://github.com/vawms/my-website"
+status: "wip"
+order: 1

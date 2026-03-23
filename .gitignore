@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.pnpm-debug.log*
+
+# Build output
+dist/
+coverage/
+.output/
+
+# Astro
+.astro/
+
+# Environment
+.env
+.env.local
+.env.*.local
+.dev.vars
+
+# Editor
+.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Wrangler
+.wrangler/
+
+# Tool caches / deploy outputs
+.cache/
+.parcel-cache/
+.turbo/
+.vercel/
+.netlify/

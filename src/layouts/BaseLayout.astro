@@ -1,0 +1,68 @@
+---
+import SEO from '../components/shared/SEO.astro'
+import Footer from '../components/shared/Footer.astro'
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description: string
+  image?: string
+}
+
+const { title, description, image } = Astro.props
+const pathname = Astro.url.pathname
+
+function isActive(path: string) {
+  if (path === '/') return pathname === '/'
+  return pathname.startsWith(path)
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <SEO title={title} description={description} image={image} />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- TODO: replace "Your Name" with your actual name -->
+    <header class="border-b border-border">
+      <nav class="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
+        <a
+          href="/"
+          class="text-sm font-medium tracking-tight hover:text-accent transition-colors"
+        >
+          Ale
+        </a>
+        <div class="flex items-center gap-6">
+          <a
+            href="/about"
+            class:list={[
+              'text-sm transition-colors hover:text-zinc-900',
+              isActive('/about') ? 'text-zinc-900 font-medium' : 'text-muted',
+            ]}
+          >
+            Sobre mí
+          </a>
+          <a
+            href="/projects"
+            class:list={[
+              'text-sm transition-colors hover:text-zinc-900',
+              isActive('/projects') ? 'text-zinc-900 font-medium' : 'text-muted',
+            ]}
+          >
+            Proyectos
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

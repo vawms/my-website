@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import ProjectCard from '../../components/projects/ProjectCard.astro'
+
+const allProjects = await getCollection('projects')
+const projects = allProjects.sort((a, b) => a.data.order - b.data.order)
+---
+
+<BaseLayout
+  title="Projects — Alejandro Adorno"
+  description="A selection of projects I've built."
+>
+  <div class="max-w-5xl mx-auto px-6 py-16">
+    <h1 class="text-2xl font-semibold tracking-tight mb-12">Projects</h1>
+
+    {
+      projects.length === 0 ? (
+        <p class="text-muted text-sm">Projects coming soon.</p>
+      ) : (
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((project) => (
+            <ProjectCard
+              title={project.data.title}
+              description={project.data.description}
+              media={project.data.media}
+              mediaType={project.data.mediaType}
+              url={project.data.url}
+              repo={project.data.repo}
+              status={project.data.status}
+            />
+          ))}
+        </div>
+      )
+    }
+  </div>
+</BaseLayout>
